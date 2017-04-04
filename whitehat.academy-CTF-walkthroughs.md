@@ -25,3 +25,12 @@ Challenge Description: Drake has moved to Encinitas, CA to get away from it all.
 + Calling the number the message was "If you're hearing this it's too late, try the advice of track #8." I just looked on wikipedia at the #8 track listings for several Drake albums to find a track called "Star67" on his album "If you're reading this it's too late". Didn't realize until after the fact that "if you're hearing this it's too late" was a clue. But anyway...
 + Using *67 to block caller ID and calling the number back revealed a message that said something about messaging drake from your real number. 
 + Sent a text "Give me the flag", and received a text back that said "Tell me that you miss me." Texted back "I miss you" and received a text back with the flag. 
+
+**Web Challenge: Old School**  
+Challenge Description: ww.whitehat.academy  
++ Clicking the link takes you to a page which says "Sorry, you're not allowed here. This service only supports netscape navigator".
++ Using Burp Suite from a Kali linux VM, I captured a request, sent it to Repeater and modified the User-Agent header to the Netscape Navigator user-agent string. 
++ The site now returns "It looks like you came from https://ctf.thehackerground.com/challenges. We only accept visitors via WebVan.com"
++ Going back to Burp I changed the Referer header to WebVan.com. Going to the site with the new referer set reveals a completely black webpage. 
++ Viewing the source of the page reveals a meta tag in the head containing the flag. 
+
