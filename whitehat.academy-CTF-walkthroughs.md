@@ -34,3 +34,19 @@ Challenge Description: ww.whitehat.academy
 + Going back to Burp I changed the Referer header to WebVan.com. Going to the site with the new referer set reveals a completely black webpage. 
 + Viewing the source of the page reveals a meta tag in the head containing the flag. 
 
+**Web Challenge: Motherland**
+Challenge Description: motherland.whitehat.academy  
++ Clicking on the link reveals some russian text that when translated via google translate says "Caution! This site is for russians only. You are not from Russia".
++ I tried a couple things unsuccessfully like changing language encoding and geolocation tags in Chrome dev tools.
++ Then I tried finding an only web proxy that would give me a russian IP address. Had a little problem finding one that would return the actual page and not just a rendered version. 
++ Viewing the url through a russian proxy returned a page with the russian for "Yes". 
++ Viewing the page source revealed a comment with a Base64 encoded string. Using a python prompt I decoded it with the base64 module to reveal the flag.
+
+**Web Challenge: Onions and cookies**
+Challenge Description: Peel back the layers for a well-deserved dessert. ppkdypemdjp2xlqr.onion
++ knowing the .onion indicates a Tor hidden service, I opened a Tor browser navigated to the address. 
++ The page says "You must give before you can get. Try posting some data of your own. 
++ My first thought was just to send a POST request with curl but wasn't sure how to funnel that request through the Tor browser from the command line. I ended up googling for a javascript POST example, added the correct address to the source and dropped it in a .html file, then loaded the page in the Tor browser and made the POST request. 
++ After sending the post the response said "Good job! Have a cookie!". Looking in the headers with dev tools revealed a cookie with a binary string. I used an online binary to ascii converter to reveal the flag. 
+
+**Steganography**
