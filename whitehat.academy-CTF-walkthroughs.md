@@ -49,4 +49,8 @@ Challenge Description: Peel back the layers for a well-deserved dessert. ppkdype
 + My first thought was just to send a POST request with curl but wasn't sure how to funnel that request through the Tor browser from the command line. I ended up googling for a javascript POST example, added the correct address to the source and dropped it in a .html file, then loaded the page in the Tor browser and made the POST request. 
 + After sending the post the response said "Good job! Have a cookie!". Looking in the headers with dev tools revealed a cookie with a binary string. I used an online binary to ascii converter to reveal the flag. 
 
-**Steganography**
+**Steganography: Don't ascii me!**
+Challenge Description: Who needs variable width fonts anyway. Enjoy the attached artwork. Downloadable file.
++ looking at the file it contained a bunch of random characters and spaces. Taking from the clues that it's ascii art I tried just loading it in a browser and playing with the browser size and fonts to try to get the art to appear correctly with no luck. 
++ I decided to just try getting an idea of what's in the file by opening it up in vim. Wondering if some of the characters were obfuscations I first removed all the repeated colons with a sed find-and-replace operation. Then removed all the whitespace as well. At this point with just the A-Z characters in the file I could read a string like "AAAAAArrrrrrttttIIIIIIsssssIIIIInnnnEEEEEEEyyyyyyeeeeeooooofffBBBBBeeeeeehhhhhooooolllldddeeeerrr". Removing the repeated letters gave the flag "ArtIsInEyeOfBeholder". 
++ The "official" solution actually revealed the flag as an ascii art image by making a python dictionary of character frequency, noting that the least frequent character was the pipe character, deducing that it's a pipe-delimited file, then removing all the pipe delimiters which reveals the flag as ascii art. 
